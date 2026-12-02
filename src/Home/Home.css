@@ -1,0 +1,415 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ==================== NỀN TRANG CHỦ ==================== */
+#home-screen {
+    background: linear-gradient(180deg, #6dc2f5 0%, #c9ecff 75%, #7ec242 75%, #65a332 100%);
+}
+
+.city-skyline {
+    position: absolute;
+    bottom: 25%;
+    width: 100%;
+    height: 45%;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    padding: 0 4%;
+    pointer-events: none;
+}
+
+.building {
+    width: 14%;
+    border-radius: 8px 8px 0 0;
+    opacity: 0.85;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.45) 22%, transparent 23%);
+    background-size: 28px 34px;
+}
+
+.b1 { height: 75%; background-color: #a8d0eb; }
+.b2 { height: 95%; background-color: #eb9f71; }
+.b3 { height: 82%; background-color: #938ec4; }
+.b4 { height: 90%; background-color: #e07d72; }
+.b5 { height: 70%; background-color: #9ecce8; }
+
+.grass-ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 25%;
+    background: linear-gradient(180deg, #82c944 0%, #5c992b 100%);
+    border-top: 6px solid #538c24;
+}
+
+/* ==================== LOGO & MENU CHÍNH ==================== */
+.center-ui {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-wrapper {
+    position: relative;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.game-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.title-top {
+    font-size: 62px;
+    color: #ffdf2b;
+    -webkit-text-stroke: 3px #b81d18;
+    text-shadow: 0 5px 0 #7a110e;
+}
+
+.title-bottom {
+    font-size: 52px;
+    color: #fff6cc;
+    -webkit-text-stroke: 3px #b81d18;
+    text-shadow: 0 5px 0 #7a110e;
+}
+
+.dice {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dice-red {
+    top: -12px;
+    right: -45px;
+    background: #e02b2b;
+    color: #fff;
+    transform: rotate(-15deg);
+}
+
+.dice-white {
+    top: 15px;
+    right: -85px;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    color: #333;
+    transform: rotate(18deg);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pill-btn {
+    width: 260px;
+    height: 48px;
+    border-radius: 30px;
+    border: 3px solid #ffffff;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pill-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.06);
+}
+
+.pill-btn:active {
+    transform: translateY(2px);
+}
+
+.btn-gold {
+    background: linear-gradient(180deg, #ffcf24 0%, #eb8600 100%);
+}
+
+.btn-green {
+    background: linear-gradient(180deg, #ffcf24 0%, #eb8600 100%);
+}
+
+.btn-brown {
+    background: linear-gradient(180deg, #b88963 0%, #7d5436 100%);
+}
+
+/* ==================== 4 NHÂN VẬT TRÊN SÂN KHẤU ==================== */
+.stage-characters {
+    position: absolute;
+    bottom: 12%;
+    width: 100%;
+    height: 230px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.char-spot {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.char-spot.left-1 { left: 4%; }
+.char-spot.left-2 { left: 18%; }
+.char-spot.right-1 { right: 18%; }
+.char-spot.right-2 { right: 4%; }
+
+.char-spot img {
+    width: 135px;
+    height: 175px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+.char-shadow {
+    width: 95px;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.28);
+    border-radius: 50%;
+    margin-top: -10px;
+}
+
+.selected-badge {
+    display: none;
+    background: #ff4b3a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 14px;
+    border: 2px solid #fff;
+    margin-bottom: 4px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.char-spot.is-chosen .selected-badge {
+    display: inline-block;
+    animation: bounce 1.2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.copyright {
+    position: absolute;
+    bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2d4d12;
+    z-index: 10;
+}
+
+/* ==================== MÀN HÌNH CHỌN NHÂN VẬT ==================== */
+.overlay-bg {
+    background: rgba(32, 26, 22, 0.92);
+}
+
+.wooden-board {
+    position: relative;
+    width: 820px;
+    max-width: 92%;
+    background: #fff3d2;
+    border: 12px solid #91694b;
+    border-radius: 28px;
+    padding: 45px 30px 30px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.ribbon-header {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ff5959 0%, #c92a2a 100%);
+    color: #fff;
+    font-size: 23px;
+    font-weight: 800;
+    padding: 10px 36px;
+    border-radius: 16px;
+    border: 3px solid #fff3d2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+}
+
+.sub-status {
+    font-size: 18px;
+    color: #8c2d19;
+    margin-bottom: 20px;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.char-card {
+    background: #ffffff;
+    border: 3px solid #d4c3ad;
+    border-radius: 20px;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.char-card:hover {
+    transform: translateY(-4px);
+}
+
+.char-card.active {
+    border: 5px solid #ff552d;
+    box-shadow: 0 0 18px rgba(255, 85, 45, 0.65);
+    transform: scale(1.04);
+}
+
+.card-img-box {
+    width: 130px;
+    height: 165px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.char-name {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #5a371e;
+}
+
+.bottom-actions {
+    display: flex;
+    gap: 24px;
+    margin-top: 22px;
+}
+```[cite: 25]
+
+/* ==================== MÀN HÌNH CÀI ĐẶT ÂM THANH ==================== */
+.settings-board {
+    max-width: 560px;
+}
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 3px solid #d4c3ad;
+    border-radius: 18px;
+    padding: 14px 18px;
+    text-align: left;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.setting-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #5a371e;
+}
+
+.setting-desc {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8c6d53;
+}
+
+.toggle-pill {
+    min-width: 92px;
+    height: 40px;
+    border-radius: 24px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.toggle-pill:hover {
+    transform: scale(1.04);
+}
+
+.toggle-pill.is-on {
+    background: linear-gradient(180deg, #52d17c 0%, #228b3b 100%);
+}
+
+.toggle-pill:not(.is-on) {
+    background: linear-gradient(180deg, #a69c94 0%, #6e655f 100%);
+}

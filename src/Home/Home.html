@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cờ Tỷ Phú</title>
+    <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+
+<!-- MÀN HÌNH 1: TRANG CHỦ (MAIN MENU) -->
+<div id="home-screen" class="screen active">
+    <!-- Nền thành phố & thảm cỏ -->
+    <div class="city-skyline">
+        <div class="building b1"></div>
+        <div class="building b2"></div>
+        <div class="building b3"></div>
+        <div class="building b4"></div>
+        <div class="building b5"></div>
+    </div>
+    <div class="grass-ground"></div>
+
+    <!-- Khu vực Logo & Menu Chính -->
+    <div class="center-ui">
+        <div class="logo-wrapper">
+            <div class="dice dice-red">5</div>
+            <div class="dice dice-white">3</div>
+            <h1 class="game-title">
+                <span class="title-top">CỜ</span>
+                <span class="title-bottom">TỈ PHÚ</span>
+            </h1>
+        </div>
+
+        <div class="menu-buttons">
+            <button id="btn-individual" class="pill-btn btn-gold">Chơi Đơn</button>
+            <button id="btn-team" class="pill-btn btn-gold">Đấu Đội</button>
+            <button id="btn-open-select" class="pill-btn btn-gold">Chọn Nhân Vật</button>
+            <button id="btn-settings" class="pill-btn btn-gold">Cài Đặt</button>
+        </div>
+    </div>
+
+    <!-- 4 Nhân vật đứng hai bên giống ảnh mẫu -->
+    <div class="stage-characters">
+        <div class="char-spot left-1" data-index="0">
+            <span class="selected-badge">★ ĐÃ CHỌN</span>
+            <img src="images/char1.png" alt="Becgie Thám Tử">
+            <div class="char-shadow"></div>
+        </div>
+        <div class="char-spot left-2" data-index="1">
+            <span class="selected-badge">★ ĐÃ CHỌN</span>
+            <img src="images/char2.png" alt="Tiểu Thư Cún">
+            <div class="char-shadow"></div>
+        </div>
+        <div class="char-spot right-1" data-index="2">
+            <span class="selected-badge">★ ĐÃ CHỌN</span>
+            <img src="images/char3.png" alt="Thợ Sửa Mèo">
+            <div class="char-shadow"></div>
+        </div>
+        <div class="char-spot right-2" data-index="3">
+            <span class="selected-badge">★ ĐÃ CHỌN</span>
+            <img src="images/char4.png" alt="Sói Cơ Bắp">
+            <div class="char-shadow"></div>
+        </div>
+    </div>
+
+    <footer class="copyright">Cờ Tỷ Phú</footer>
+</div>
+
+<!-- MÀN HÌNH 2: CHỌN NHÂN VẬT (1 TRONG 4) -->
+<div id="select-screen" class="screen overlay-bg">
+    <div class="wooden-board">
+        <div class="ribbon-header">Choose your character!</div>
+        <p id="selected-status" class="sub-status">Select char for Player 1: <strong>Becgie Thám Tử</strong></p>
+
+        <div class="character-grid">
+            <div class="char-card active" data-index="0" data-name="Becgie Thám Tử">
+                <div class="card-img-box">
+                    <img src="images/char1.png" alt="Becgie Thám Tử">
+                </div>
+                <span class="char-name">Becgie Thám Tử</span>
+            </div>
+
+            <div class="char-card" data-index="1" data-name="Tiểu Thư Cún">
+                <div class="card-img-box">
+                    <img src="images/char2.png" alt="Tiểu Thư Cún">
+                </div>
+                <span class="char-name">Tiểu Thư Cún</span>
+            </div>
+
+            <div class="char-card" data-index="2" data-name="Thợ Sửa Mèo">
+                <div class="card-img-box">
+                    <img src="images/char3.png" alt="Thợ Sửa Mèo">
+                </div>
+                <span class="char-name">Thợ Sửa Mèo</span>
+            </div>
+
+            <div class="char-card" data-index="3" data-name="Sói Cơ Bắp">
+                <div class="card-img-box">
+                    <img src="images/char4.png" alt="Sói Cơ Bắp">
+                </div>
+                <span class="char-name">Sói Cơ Bắp</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-actions">
+        <button id="btn-confirm-char" class="pill-btn btn-gold">Bắt đầu</button>
+        <button id="btn-exit-select" class="pill-btn btn-brown">Quay Lại</button>
+    </div>
+</div>
+<!-- MÀN HÌNH 3: CÀI ĐẶT ÂM THANH -->
+<div id="settings-screen" class="screen overlay-bg">
+    <div class="wooden-board settings-board">
+        <div class="ribbon-header">Cài Đặt</div>
+        <p class="sub-status">Tùy chỉnh âm thanh trò chơi</p>
+
+        <div class="settings-list">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <span class="setting-title">Nhạc nền (BGM)</span>
+                    <span class="setting-desc">Âm thanh nền xuyên suốt sảnh &amp; bàn chơi</span>
+                </div>
+                <button id="btn-toggle-music" class="toggle-pill is-on" type="button">BẬT</button>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <span class="setting-title">Hiệu ứng âm thanh (SFX)</span>
+                    <span class="setting-desc">Tiếng click nút, đổ xúc xắc, thông báo</span>
+                </div>
+                <button id="btn-toggle-sfx" class="toggle-pill is-on" type="button">BẬT</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-actions">
+        <button id="btn-close-settings" class="pill-btn btn-brown" type="button">Quay Lại</button>
+    </div>
+</div>
+
+<script src="Home.js"></script>
+</body>
+</html>

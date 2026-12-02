@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cờ Tỷ Phú - Đấu Đội</title>
+    <link rel="stylesheet" href="Team.css">
+</head>
+<body>
+
+<div class="team-overlay">
+    <div class="wooden-board">
+        <!-- Vòng khuyên trang trí trên mép bảng -->
+        <div class="ring-pair left-rings">
+            <span class="ring"></span>
+            <span class="ring"></span>
+        </div>
+        <div class="ring-pair right-rings">
+            <span class="ring"></span>
+            <span class="ring"></span>
+        </div>
+
+        <!-- Tiêu đề Players -->
+        <div class="ribbon-header">Players</div>
+
+        <!-- Nút bật/tắt AI góc trên phải -->
+        <button id="btn-toggle-ai" class="ai-badge active" title="Bật/Tắt AI">
+            <span class="ai-hex">⬣</span> AI
+        </button>
+
+        <!-- Khu vực chia 2 đội 1,3 VS 2,4 -->
+        <div class="team-matchup">
+            <!-- Đội Đỏ: Player 1 & Player 3 -->
+            <div class="team-side">
+                <div class="team-slots">
+                    <div class="player-slot slot-red" data-player="1" title="Bấm để đổi nhân vật Player 1">
+                        <span class="slot-num">1</span>
+                        <div class="avatar-frame">
+                            <img id="avatar-1" src="images/char1.png" alt="Player 1">
+                        </div>
+                        <span id="char-name-1" class="slot-char-name">Becgie Thám Tử</span>
+                        <span class="slot-label">Player</span>
+                    </div>
+
+                    <div class="player-slot slot-red" data-player="3">
+                        <span class="slot-num">3</span>
+                        <div class="avatar-frame">
+                            <img id="avatar-3" src="images/char3.png" alt="Player 3">
+                        </div>
+                        <span id="char-name-3" class="slot-char-name">Thợ Sửa Mèo</span>
+                        <span class="slot-label">AI</span>
+                    </div>
+                </div>
+                <div class="team-bar bar-red"></div>
+            </div>
+
+            <!-- Chữ VS ở giữa -->
+            <div class="vs-badge">VS</div>
+
+            <!-- Đội Xanh: Player 2 & Player 4 -->
+            <div class="team-side">
+                <div class="team-slots">
+                    <div class="player-slot slot-blue" data-player="2">
+                        <span class="slot-num">2</span>
+                        <div class="avatar-frame">
+                            <img id="avatar-2" src="images/char2.png" alt="Player 2">
+                        </div>
+                        <span id="char-name-2" class="slot-char-name">Tiểu Thư Cún</span>
+                        <span class="slot-label">AI</span>
+                    </div>
+
+                    <div class="player-slot slot-blue" data-player="4">
+                        <span class="slot-num">4</span>
+                        <div class="avatar-frame">
+                            <img id="avatar-4" src="images/char4.png" alt="Player 4">
+                        </div>
+                        <span id="char-name-4" class="slot-char-name">Sói Cơ Bắp</span>
+                        <span class="slot-label">AI</span>
+                    </div>
+                </div>
+                <div class="team-bar bar-blue"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Nút hành động phía dưới -->
+    <div class="bottom-actions">
+        <button id="btn-get-start" class="pill-btn btn-gold">Bắt đầu</button>
+        <button id="btn-exit" class="pill-btn btn-brown">Quay lại</button>
+    </div>
+</div>
+
+<script src="Team.js"></script>
+</body>
+</html>

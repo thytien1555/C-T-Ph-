@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cờ Tỷ Phú - Đấu Đơn Online (Tối Đa 4 Người)</title>
+    <link rel="stylesheet" href="single.css">
+</head>
+<body>
+
+<div class="room-overlay">
+    <div class="wooden-board">
+        <div class="ring-pair left-rings">
+            <span class="ring"></span>
+            <span class="ring"></span>
+        </div>
+        <div class="ring-pair right-rings">
+            <span class="ring"></span>
+            <span class="ring"></span>
+        </div>
+
+        <div class="ribbon-header">Phòng đơn (tối đa 4)</div>
+
+        <!-- Khu vực tạo mã phòng & link mời -->
+        <div class="invite-panel">
+            <div class="invite-group">
+                <span class="invite-label">Mã phòng:</span>
+                <strong id="room-code-text" class="room-code">MARBLE-8492</strong>
+                <button id="btn-new-code" class="mini-btn" type="button" title="Tạo mã phòng mới">Tạo mã mới</button>
+            </div>
+
+            <div class="invite-group link-group">
+                <input id="room-link-input" class="link-input" type="text" readonly>
+                <button id="btn-copy-link" class="mini-btn btn-copy" type="button">Copy Link</button>
+            </div>
+        </div>
+
+        <!-- Khu vực người chơi tham gia bằng mã phòng / link -->
+        <div class="join-panel">
+            <input id="join-code-input" class="join-input" type="text" maxlength="14" placeholder="Nhập mã phòng (vd: MARBLE-8492)...">
+            <button id="btn-join-room" class="mini-btn btn-join" type="button">Tham gia phòng</button>
+            <button id="btn-add-bot" class="mini-btn btn-bot" type="button">+ Thêm Bot</button>
+        </div>
+
+        <!-- 4 Ghế người chơi trong phòng (Tối đa 4 người) -->
+        <div id="players-grid" class="players-grid">
+            <!-- JS sẽ render 4 ghế tại đây -->
+        </div>
+
+        <p id="room-status-note" class="room-note">Chủ phòng: Player 1 • Tối đa 4 người chơi cùng lúc</p>
+    </div>
+
+    <div class="bottom-actions">
+        <button id="btn-start-match" class="pill-btn btn-gold" type="button">Bắt đầu</button>
+            <button id="btn-back-home" class="pill-btn btn-brown" type="button">Quay lại</button>
+    </div>
+</div>
+
+<script src="single.js"></script>
+</body>
+</html>

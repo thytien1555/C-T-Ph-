@@ -1,0 +1,280 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #3b332c 0%, #1d1915 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.team-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+}
+
+/* ==================== KHUNG BẢNG GỖ TRUNG TÂM ==================== */
+.wooden-board {
+    position: relative;
+    width: 820px;
+    max-width: 95%;
+    background: #fff3d2;
+    border: 12px solid #9c7456;
+    border-radius: 26px;
+    padding: 56px 28px 24px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.6);
+}
+
+.ring-pair {
+    position: absolute;
+    top: -16px;
+    display: flex;
+    gap: 8px;
+}
+
+.left-rings { left: 22%; }
+.right-rings { right: 32%; }
+
+.ring {
+    width: 10px;
+    height: 24px;
+    background: linear-gradient(90deg, #7a6b60, #e6dcd3, #6e5f55);
+    border-radius: 6px;
+    border: 1px solid #4a3f37;
+}
+
+.ribbon-header {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ff6363 0%, #cf2b2b 100%);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 10px 48px;
+    border-radius: 16px;
+    border: 3px solid #fff3d2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+}
+
+.ai-badge {
+    position: absolute;
+    top: 14px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 12px;
+    border: 2px solid #f7e6ff;
+    background: linear-gradient(180deg, #c58aff 0%, #8f4ce8 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    transition: transform 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.ai-hex {
+    color: #3e2723;
+    font-size: 15px;
+}
+
+.ai-badge:hover {
+    transform: scale(1.05);
+}
+
+.ai-badge:not(.active) {
+    opacity: 0.45;
+    filter: grayscale(0.75);
+}
+
+/* ==================== BỐ CỤC 2 ĐỘI 1,3 VS 2,4 ==================== */
+.team-matchup {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.team-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.team-slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.player-slot {
+    height: 225px;
+    border-radius: 16px;
+    padding: 10px 8px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease;
+}
+
+.player-slot:hover {
+    transform: translateY(-2px);
+}
+
+.slot-red {
+    background: repeating-linear-gradient(
+        -45deg,
+        #f56427,
+        #f56427 16px,
+        #e34214 16px,
+        #e34214 32px
+    );
+}
+
+.slot-blue {
+    background: repeating-linear-gradient(
+        -45deg,
+        #33b9ff,
+        #33b9ff 16px,
+        #167ce8 16px,
+        #167ce8 32px
+    );
+}
+
+.slot-num {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.avatar-frame {
+    width: 96px;
+    height: 108px;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.slot-char-name {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.28);
+    padding: 2px 8px;
+    border-radius: 10px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.slot-label {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.team-bar {
+    height: 14px;
+    border-radius: 10px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.bar-red {
+    background: linear-gradient(90deg, #ff7936 0%, #ffd56b 100%);
+}
+
+.bar-blue {
+    background: linear-gradient(90deg, #63cbff 0%, #2254e6 100%);
+}
+
+.vs-badge {
+    font-size: 34px;
+    font-weight: 900;
+    font-style: italic;
+    color: #937ee8;
+    -webkit-text-stroke: 2px #ffffff;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    padding: 0 4px;
+    flex-shrink: 0;
+}
+
+/* ==================== 3 NÚT BẤM PHÍA DƯỚI ==================== */
+.bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.pill-btn {
+    width: 215px;
+    height: 52px;
+    border-radius: 30px;
+    border: 3px solid #e6d2b5;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pill-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.06);
+}
+
+.pill-btn:active {
+    transform: translateY(2px);
+}
+
+.btn-gold {
+    border-color: #ffffff;
+    background: linear-gradient(180deg, #ffda29 0%, #eba000 100%);
+    box-shadow: 0 0 16px rgba(255, 200, 30, 0.65), 0 5px 10px rgba(0, 0, 0, 0.35);
+}
+
+.btn-brown {
+    background: linear-gradient(180deg, #bd8e68 0%, #7d5436 100%);
+}

@@ -1,0 +1,322 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #3b332c 0%, #1d1915 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.room-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+}
+
+/* ==================== KHUNG BẢNG GỖ ==================== */
+.wooden-board {
+    position: relative;
+    width: 840px;
+    max-width: 96%;
+    background: #fff3d2;
+    border: 12px solid #9c7456;
+    border-radius: 26px;
+    padding: 50px 26px 20px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 3px 0 rgba(255, 255, 255, 0.6);
+}
+
+.ring-pair {
+    position: absolute;
+    top: -16px;
+    display: flex;
+    gap: 8px;
+}
+
+.left-rings { left: 20%; }
+.right-rings { right: 28%; }
+
+.ring {
+    width: 10px;
+    height: 24px;
+    background: linear-gradient(90deg, #7a6b60, #e6dcd3, #6e5f55);
+    border-radius: 6px;
+    border: 1px solid #4a3f37;
+}
+
+.ribbon-header {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #ff6363 0%, #cf2b2b 100%);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 8px 40px;
+    border-radius: 16px;
+    border: 3px solid #fff3d2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+}
+
+/* ==================== TẠO MÃ PHÒNG & LINK ==================== */
+.invite-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #faebd0;
+    border: 2px solid #d4b68a;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+}
+
+.invite-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.link-group {
+    flex: 1;
+    min-width: 260px;
+}
+
+.invite-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #6b4226;
+}
+
+.room-code {
+    background: #fff;
+    color: #c92a2a;
+    border: 2px dashed #e07a24;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.link-input,
+.join-input {
+    height: 34px;
+    border-radius: 8px;
+    border: 2px solid #c4a47c;
+    background: #ffffff;
+    color: #3d2718;
+    font-size: 13px;
+    padding: 0 10px;
+    outline: none;
+    user-select: text;
+}
+
+.link-input {
+    flex: 1;
+    min-width: 140px;
+}
+
+.join-input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.join-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.mini-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(180deg, #b88963 0%, #7d5436 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease;
+    white-space: nowrap;
+}
+
+.mini-btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-copy {
+    background: linear-gradient(180deg, #47b881 0%, #1e7e52 100%);
+}
+
+.btn-join {
+    background: linear-gradient(180deg, #3ba8ff 0%, #1868c9 100%);
+}
+
+.btn-bot {
+    background: linear-gradient(180deg, #b87cff 0%, #7a3fd6 100%);
+}
+
+/* ==================== LƯỚI 4 NGƯỜI CHƠI ==================== */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.seat-card {
+    height: 195px;
+    border-radius: 16px;
+    padding: 10px 8px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.seat-filled {
+    background: repeating-linear-gradient(
+        -45deg,
+        #f56427,
+        #f56427 16px,
+        #e34214 16px,
+        #e34214 32px
+    );
+}
+
+.seat-empty {
+    background: repeating-linear-gradient(
+        -45deg,
+        #8f857b,
+        #8f857b 16px,
+        #786f66 16px,
+        #786f66 32px
+    );
+    opacity: 0.85;
+}
+
+.seat-top {
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 2px 10px;
+    border-radius: 10px;
+}
+
+.avatar-frame {
+    width: 82px;
+    height: 92px;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.empty-slot-mark {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px dashed rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.seat-name {
+    font-size: 13px;
+    font-weight: 800;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kick-btn {
+    border: none;
+    background: rgba(0, 0, 0, 0.35);
+    color: #ffe8cc;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.kick-btn:hover {
+    background: rgba(180, 25, 25, 0.85);
+}
+
+.room-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6e472b;
+}
+
+/* ==================== NÚT ĐIỀU HƯỚNG DƯỚI ==================== */
+.bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.pill-btn {
+    width: 210px;
+    height: 50px;
+    border-radius: 30px;
+    border: 3px solid #e6d2b5;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pill-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.06);
+}
+
+.btn-gold {
+    border-color: #ffffff;
+    background: linear-gradient(180deg, #ffda29 0%, #eba000 100%);
+}
+
+.btn-brown {
+    background: linear-gradient(180deg, #bd8e68 0%, #7d5436 100%);
+}
